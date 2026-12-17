@@ -1,0 +1,9 @@
+{
+  "test_cves": 3769,
+  "cves_with_recommendation": 3052,
+  "coverage": 0.8097638630936588,
+  "test_cves_with_observed_tools": 46,
+  "hit_denominator": 35,
+  "hit_count": 14,
+  "hit_rate": 0.4
+}

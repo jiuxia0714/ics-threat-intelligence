@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-16 15:11:35",
+  "advisories": 4164,
+  "advisories_with_cve": 4063,
+  "unique_cves": 13127,
+  "cve_years": [
+    2010,
+    2026
+  ],
+  "cves_with_cvss": 12840,
+  "cves_with_attack_vector": 829,
+  "cves_with_public_exploit": 360,
+  "cves_with_observed_tool": 360,
+  "cves_in_kev": 128,
+  "cves_with_exploit_evidence": 438,
+  "cves_with_ransomware": 25,
+  "observed_tool_cves": 360,
+  "attack_events": 11,
+  "tool_labels": 16
+}

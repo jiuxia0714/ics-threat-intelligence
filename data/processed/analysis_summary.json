@@ -1,0 +1,509 @@
+{
+  "rows": 13127,
+  "train": 6920,
+  "train_pos": 290,
+  "test": 3769,
+  "test_pos": 46,
+  "cv": [
+    {
+      "model": "logistic",
+      "roc_auc": 0.7751973786862225,
+      "average_precision": 0.14336819523732616,
+      "brier": 0.1773320569816212,
+      "precision": 0.10216406643180674,
+      "recall": 0.7,
+      "f1": 0.17830478700043914,
+      "top5_recall": 0.23793103448275862,
+      "top10_recall": 0.3689655172413793
+    },
+    {
+      "model": "tree",
+      "roc_auc": 0.7125089717584646,
+      "average_precision": 0.14373356303291374,
+      "brier": 0.1716477912483296,
+      "precision": 0.08958445763626552,
+      "recall": 0.5724137931034483,
+      "f1": 0.15492300513299112,
+      "top5_recall": 0.25862068965517243,
+      "top10_recall": 0.36551724137931035
+    },
+    {
+      "model": "forest",
+      "roc_auc": 0.8122343579341551,
+      "average_precision": 0.2412821101071075,
+      "brier": 0.12249776089124302,
+      "precision": 0.16240266963292546,
+      "recall": 0.503448275862069,
+      "f1": 0.24558452481076531,
+      "top5_recall": 0.30689655172413793,
+      "top10_recall": 0.4689655172413793
+    }
+  ],
+  "final": {
+    "chosen_model": "forest",
+    "threshold": 0.6286822314350875,
+    "risk_cutoffs": [
+      0.37545099725172204,
+      0.48000838752929026,
+      0.6133982514876166
+    ],
+    "train_rows": 6920,
+    "train_positives": 290,
+    "test_rows": 3769,
+    "test_positives": 46,
+    "test_roc_auc": 0.8055740461759451,
+    "test_average_precision": 0.06754227439945304,
+    "test_brier": 0.08666789074660247,
+    "test_at_0.5": {
+      "threshold": 0.5,
+      "tp": 13,
+      "fp": 225,
+      "fn": 33,
+      "tn": 3498,
+      "precision": 0.0546218487394958,
+      "recall": 0.2826086956521739,
+      "f1": 0.09154929577464789,
+      "specificity": 0.9395648670427075,
+      "balanced_accuracy": 0.6110867813474407
+    },
+    "test_at_tuned": {
+      "threshold": 0.6286822314350875,
+      "tp": 7,
+      "fp": 50,
+      "fn": 39,
+      "tn": 3673,
+      "precision": 0.12280701754385964,
+      "recall": 0.15217391304347827,
+      "f1": 0.13592233009708737,
+      "specificity": 0.986569970453935,
+      "balanced_accuracy": 0.5693719417487066
+    },
+    "top1": {
+      "k": 38,
+      "fraction": 0.01,
+      "captured": 7,
+      "total_pos": 46,
+      "precision_at_k": 0.18421052631578946,
+      "recall_at_k": 0.15217391304347827
+    },
+    "top5": {
+      "k": 188,
+      "fraction": 0.05,
+      "captured": 13,
+      "total_pos": 46,
+      "precision_at_k": 0.06914893617021277,
+      "recall_at_k": 0.2826086956521739
+    },
+    "top10": {
+      "k": 377,
+      "fraction": 0.1,
+      "captured": 14,
+      "total_pos": 46,
+      "precision_at_k": 0.03713527851458886,
+      "recall_at_k": 0.30434782608695654
+    },
+    "demo_year": 2026,
+    "demo_rows": 2438,
+    "demo_positives": 24,
+    "demo_roc_auc": 0.5385338994752831,
+    "demo_average_precision": 0.011000122481625615,
+    "demo_top5": {
+      "k": 122,
+      "fraction": 0.05,
+      "captured": 1,
+      "total_pos": 24,
+      "precision_at_k": 0.00819672131147541,
+      "recall_at_k": 0.041666666666666664
+    },
+    "test_label": "has_public_exploit"
+  },
+  "rec": {
+    "test_cves": 3769,
+    "cves_with_recommendation": 3052,
+    "coverage": 0.8097638630936588,
+    "test_cves_with_observed_tools": 46,
+    "hit_denominator": 35,
+    "hit_count": 14,
+    "hit_rate": 0.4
+  },
+  "rules_all": {
+    "transactions": 360,
+    "frequent_itemsets": {
+      "1": 32,
+      "2": 90,
+      "3": 63
+    },
+    "rules": 36,
+    "feature_only_rules": 36
+  },
+  "rules_train": {
+    "transactions": 290,
+    "frequent_itemsets": {
+      "1": 31,
+      "2": 93,
+      "3": 65
+    },
+    "rules": 54,
+    "feature_only_rules": 51
+  },
+  "top_rules": [
+    {
+      "antecedent": "厂商:ABB，设备:其他",
+      "consequent": "工具:Exploit-DB 硬件",
+      "support_count": 10,
+      "support": 0.027777777777777776,
+      "confidence": 0.8333333333333334,
+      "lift": 25.0,
+      "leverage": 0.026666666666666665
+    },
+    {
+      "antecedent": "厂商:ABB，向量:NETWORK",
+      "consequent": "工具:Exploit-DB 硬件",
+      "support_count": 12,
+      "support": 0.03333333333333333,
+      "confidence": 0.8,
+      "lift": 24.0,
+      "leverage": 0.03194444444444444
+    },
+    {
+      "antecedent": "严重性:CRITICAL，厂商:ABB",
+      "consequent": "工具:Exploit-DB 硬件",
+      "support_count": 9,
+      "support": 0.025,
+      "confidence": 0.75,
+      "lift": 22.5,
+      "leverage": 0.02388888888888889
+    },
+    {
+      "antecedent": "向量:NETWORK，设备:其他",
+      "consequent": "工具:Exploit-DB 硬件",
+      "support_count": 10,
+      "support": 0.027777777777777776,
+      "confidence": 0.7142857142857143,
+      "lift": 21.42857142857143,
+      "leverage": 0.02648148148148148
+    },
+    {
+      "antecedent": "厂商:ABB",
+      "consequent": "工具:Exploit-DB 硬件",
+      "support_count": 12,
+      "support": 0.03333333333333333,
+      "confidence": 0.631578947368421,
+      "lift": 18.94736842105263,
+      "leverage": 0.031574074074074074
+    },
+    {
+      "antecedent": "严重性:CRITICAL，向量:NETWORK",
+      "consequent": "工具:Exploit-DB 硬件",
+      "support_count": 9,
+      "support": 0.025,
+      "confidence": 0.5,
+      "lift": 15.0,
+      "leverage": 0.023333333333333334
+    },
+    {
+      "antecedent": "CWE:CWE-77，设备:其他",
+      "consequent": "工具:Metasploit",
+      "support_count": 8,
+      "support": 0.022222222222222223,
+      "confidence": 0.6666666666666666,
+      "lift": 5.333333333333333,
+      "leverage": 0.018055555555555557
+    },
+    {
+      "antecedent": "CWE:CWE-77，严重性:HIGH",
+      "consequent": "工具:Metasploit",
+      "support_count": 8,
+      "support": 0.022222222222222223,
+      "confidence": 0.6153846153846154,
+      "lift": 4.923076923076923,
+      "leverage": 0.017708333333333333
+    },
+    {
+      "antecedent": "CWE:CWE-77",
+      "consequent": "工具:Metasploit",
+      "support_count": 9,
+      "support": 0.025,
+      "confidence": 0.5625,
+      "lift": 4.5,
+      "leverage": 0.019444444444444445
+    },
+    {
+      "antecedent": "CWE:CWE-119，严重性:MEDIUM",
+      "consequent": "工具:Exploit-DB DoS",
+      "support_count": 8,
+      "support": 0.022222222222222223,
+      "confidence": 0.8888888888888888,
+      "lift": 3.440860215053763,
+      "leverage": 0.01576388888888889
+    },
+    {
+      "antecedent": "CWE:CWE-79，严重性:MEDIUM",
+      "consequent": "工具:Exploit-DB Web",
+      "support_count": 15,
+      "support": 0.041666666666666664,
+      "confidence": 1.0,
+      "lift": 3.302752293577982,
+      "leverage": 0.029050925925925924
+    },
+    {
+      "antecedent": "CWE:CWE-79",
+      "consequent": "工具:Exploit-DB Web",
+      "support_count": 18,
+      "support": 0.05,
+      "confidence": 0.9,
+      "lift": 2.972477064220184,
+      "leverage": 0.03317901234567902
+    },
+    {
+      "antecedent": "CWE:CWE-121，严重性:HIGH",
+      "consequent": "工具:Exploit-DB 远程",
+      "support_count": 9,
+      "support": 0.025,
+      "confidence": 0.9,
+      "lift": 2.745762711864407,
+      "leverage": 0.01589506172839506
+    },
+    {
+      "antecedent": "CWE:CWE-119",
+      "consequent": "工具:Exploit-DB DoS",
+      "support_count": 24,
+      "support": 0.06666666666666667,
+      "confidence": 0.7058823529411765,
+      "lift": 2.732447817836812,
+      "leverage": 0.04226851851851851
+    },
+    {
+      "antecedent": "CWE:CWE-20，严重性:HIGH",
+      "consequent": "工具:Exploit-DB DoS",
+      "support_count": 13,
+      "support": 0.03611111111111111,
+      "confidence": 0.65,
+      "lift": 2.5161290322580645,
+      "leverage": 0.021759259259259256
+    }
+  ],
+  "top_rules_train": [
+    {
+      "antecedent": "CWE:CWE-77，设备:其他",
+      "consequent": "工具:Metasploit",
+      "support_count": 8,
+      "support": 0.027586206896551724,
+      "confidence": 0.7272727272727273,
+      "lift": 7.532467532467533,
+      "leverage": 0.023923900118906063
+    },
+    {
+      "antecedent": "CWE:CWE-77，严重性:HIGH",
+      "consequent": "工具:Metasploit",
+      "support_count": 8,
+      "support": 0.027586206896551724,
+      "confidence": 0.6666666666666666,
+      "lift": 6.904761904761904,
+      "leverage": 0.023590963139120097
+    },
+    {
+      "antecedent": "CWE:CWE-77",
+      "consequent": "工具:Metasploit",
+      "support_count": 8,
+      "support": 0.027586206896551724,
+      "confidence": 0.6153846153846154,
+      "lift": 6.373626373626374,
+      "leverage": 0.023258026159334127
+    },
+    {
+      "antecedent": "CWE:CWE-79，严重性:MEDIUM",
+      "consequent": "工具:Exploit-DB Web",
+      "support_count": 13,
+      "support": 0.04482758620689655,
+      "confidence": 1.0,
+      "lift": 3.1868131868131866,
+      "leverage": 0.030760998810939355
+    },
+    {
+      "antecedent": "厂商:Philips，工具:Exploit-DB 远程",
+      "consequent": "工具:Exploit-DB DoS",
+      "support_count": 6,
+      "support": 0.020689655172413793,
+      "confidence": 1.0,
+      "lift": 3.1868131868131866,
+      "leverage": 0.014197384066587396
+    },
+    {
+      "antecedent": "CWE:CWE-79",
+      "consequent": "工具:Exploit-DB Web",
+      "support_count": 15,
+      "support": 0.05172413793103448,
+      "confidence": 0.9375,
+      "lift": 2.9876373626373627,
+      "leverage": 0.03441141498216409
+    },
+    {
+      "antecedent": "CWE:CWE-119，严重性:MEDIUM",
+      "consequent": "工具:Exploit-DB DoS",
+      "support_count": 8,
+      "support": 0.027586206896551724,
+      "confidence": 0.8888888888888888,
+      "lift": 2.8327228327228324,
+      "leverage": 0.017847800237812128
+    },
+    {
+      "antecedent": "CWE:CWE-89",
+      "consequent": "工具:Exploit-DB Web",
+      "support_count": 6,
+      "support": 0.020689655172413793,
+      "confidence": 0.8571428571428571,
+      "lift": 2.7315541601255884,
+      "leverage": 0.013115338882282996
+    },
+    {
+      "antecedent": "CWE:CWE-119，设备:HMI/SCADA",
+      "consequent": "工具:Exploit-DB DoS",
+      "support_count": 6,
+      "support": 0.020689655172413793,
+      "confidence": 0.8571428571428571,
+      "lift": 2.7315541601255884,
+      "leverage": 0.013115338882282996
+    },
+    {
+      "antecedent": "CWE:CWE-79，设备:其他",
+      "consequent": "工具:Exploit-DB Web",
+      "support_count": 6,
+      "support": 0.020689655172413793,
+      "confidence": 0.8571428571428571,
+      "lift": 2.7315541601255884,
+      "leverage": 0.013115338882282996
+    },
+    {
+      "antecedent": "CWE:CWE-121，严重性:HIGH",
+      "consequent": "工具:Exploit-DB 远程",
+      "support_count": 9,
+      "support": 0.03103448275862069,
+      "confidence": 0.9,
+      "lift": 2.6363636363636362,
+      "leverage": 0.019262782401902497
+    },
+    {
+      "antecedent": "CWE:CWE-20，严重性:HIGH",
+      "consequent": "工具:Exploit-DB DoS",
+      "support_count": 13,
+      "support": 0.04482758620689655,
+      "confidence": 0.8125,
+      "lift": 2.589285714285714,
+      "leverage": 0.027514863258026157
+    },
+    {
+      "antecedent": "设备:楼宇自动化/安防",
+      "consequent": "工具:Exploit-DB Web",
+      "support_count": 8,
+      "support": 0.027586206896551724,
+      "confidence": 0.8,
+      "lift": 2.5494505494505493,
+      "leverage": 0.016765755053507726
+    },
+    {
+      "antecedent": "厂商:Philips，工具:Exploit-DB DoS",
+      "consequent": "工具:Exploit-DB 远程",
+      "support_count": 6,
+      "support": 0.020689655172413793,
+      "confidence": 0.8571428571428571,
+      "lift": 2.5108225108225106,
+      "leverage": 0.012449464922711057
+    },
+    {
+      "antecedent": "厂商:Philips",
+      "consequent": "工具:Exploit-DB DoS",
+      "support_count": 7,
+      "support": 0.02413793103448276,
+      "confidence": 0.7777777777777778,
+      "lift": 2.4786324786324787,
+      "leverage": 0.014399524375743163
+    }
+  ],
+  "cases": [
+    {
+      "cve": "CVE-2026-34197",
+      "year": 2026,
+      "title": "Hitachi Energy SOI",
+      "vendor": "Hitachi Energy",
+      "product": "Hitachi Energy SOI",
+      "device_type": "网络设备/网关",
+      "cwe": "CWE-94",
+      "cvss": 8.8,
+      "cvss_level": "HIGH",
+      "p_risk": 0.5778849872203868,
+      "risk_level": "橙色-较高",
+      "alert_level": "红色-高",
+      "actual_public_exploit": true,
+      "actual_exploited": true,
+      "is_kev": true,
+      "observed_tools": "Metasploit",
+      "candidate_tools": "Burp Suite；PLCScan",
+      "recommended": "",
+      "recommendation_detail": "[]"
+    },
+    {
+      "cve": "CVE-2026-35682",
+      "year": 2026,
+      "title": "Anviz Multiple Products",
+      "vendor": "Anviz",
+      "product": "Anviz Multiple Products",
+      "device_type": "其他",
+      "cwe": "CWE-77",
+      "cvss": 8.8,
+      "cvss_level": "HIGH",
+      "p_risk": 0.8365370653020989,
+      "risk_level": "红色-高",
+      "alert_level": "红色-高",
+      "actual_public_exploit": false,
+      "actual_exploited": false,
+      "is_kev": false,
+      "observed_tools": NaN,
+      "candidate_tools": "Commix",
+      "recommended": "Metasploit(0.73)",
+      "recommendation_detail": "[{\"tool\": \"Metasploit\", \"confidence\": 0.7272727272727273, \"lift\": 7.532467532467533, \"support\": 0.027586206896551724, \"rules\": 3, \"antecedent\": [\"CWE:CWE-77\", \"设备:其他\"]}]"
+    },
+    {
+      "cve": "CVE-2026-43503",
+      "year": 2026,
+      "title": "Siemens SIMATIC S7-1500 TM MFP",
+      "vendor": "Siemens",
+      "product": "Siemens SIMATIC S7-1500 TM MFP",
+      "device_type": "PLC",
+      "cwe": "CWE-664",
+      "cvss": 8.8,
+      "cvss_level": "HIGH",
+      "p_risk": 0.12028036886878755,
+      "risk_level": "蓝色-一般",
+      "alert_level": "蓝色-一般",
+      "actual_public_exploit": true,
+      "actual_exploited": true,
+      "is_kev": false,
+      "observed_tools": "Metasploit",
+      "candidate_tools": "PLCScan；s7scan",
+      "recommended": "Exploit-DB DoS(0.62)",
+      "recommendation_detail": "[{\"tool\": \"Exploit-DB DoS\", \"confidence\": 0.625, \"lift\": 1.9917582417582416, \"support\": 0.034482758620689655, \"rules\": 5, \"antecedent\": [\"厂商:Siemens\", \"设备:PLC\"]}]"
+    },
+    {
+      "cve": "CVE-2026-12705",
+      "year": 2026,
+      "title": "ABB KNX Update Tool",
+      "vendor": "ABB",
+      "product": "ABB KNX Update Tool",
+      "device_type": "其他",
+      "cwe": "CWE-353",
+      "cvss": 6.4,
+      "cvss_level": "MEDIUM",
+      "p_risk": 0.2561972028275381,
+      "risk_level": "蓝色-一般",
+      "alert_level": "蓝色-一般",
+      "actual_public_exploit": false,
+      "actual_exploited": false,
+      "is_kev": false,
+      "observed_tools": NaN,
+      "candidate_tools": NaN,
+      "recommended": "Exploit-DB Web(0.47)",
+      "recommendation_detail": "[{\"tool\": \"Exploit-DB Web\", \"confidence\": 0.475, \"lift\": 1.5137362637362637, \"support\": 0.06551724137931035, \"rules\": 1, \"antecedent\": [\"严重性:MEDIUM\", \"设备:其他\"]}]"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+name: Build Windows Launcher
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build launcher
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File desktop\compile.ps1
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: ics-threat-intelligence-launcher
+          path: 工控威胁情报关联分析系统.exe

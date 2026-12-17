@@ -1,0 +1,17 @@
+﻿tool,evidence,basis
+Metasploit,实证,Rapid7 Metasploit 模块命中该 CVE
+Exploit-DB Web,实证,Exploit-DB 收录该 CVE 的 Web 应用利用代码
+Exploit-DB 远程,实证,Exploit-DB 收录该 CVE 的远程利用代码
+Exploit-DB 本地,实证,Exploit-DB 收录该 CVE 的本地利用代码
+Exploit-DB DoS,实证,Exploit-DB 收录该 CVE 的拒绝服务利用代码
+Exploit-DB 硬件,实证,Exploit-DB 收录该 CVE 的硬件利用代码
+Exploit-DB 其他,实证,Exploit-DB 收录该 CVE 的利用代码
+Burp Suite,推断,Web 类 CWE 的通用测试与利用承载工具
+sqlmap,推断,SQL 注入类 CWE 的自动化利用工具
+Commix,推断,命令注入类 CWE 的自动化利用工具
+pwntools,推断,二进制与内存破坏类漏洞的利用开发工具
+Hydra,推断,认证绕过与弱口令类漏洞的凭据测试工具
+hping3,推断,资源耗尽类漏洞的网络压力测试工具
+PLCScan,推断,PLC/RTU 设备的协议发现与资产探测工具
+s7scan,推断,西门子 S7 设备的 S7 协议探测工具
+modbus-cli,推断,Modbus 设备的寄存器读写与调试工具
